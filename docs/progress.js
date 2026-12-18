@@ -24,7 +24,7 @@ export function restore(value) {
     Array.isArray(row) && row.length === 10 && row.every(cell => cell === null || kind(cell)))) return null;
   if (!Array.isArray(s.nextQueue) || s.nextQueue.length !== 3 || !s.nextQueue.every(kind) ||
       !Array.isArray(s.bag) || s.bag.length > 7 || !s.bag.every(kind) || new Set(s.bag).size !== s.bag.length) return null;
-  if (!integer(s.startLevel, 1, 10) || !integer(s.score, 0) || !integer(s.lines, 0) ||
+  if (!integer(s.startLevel, 1, 25) || !integer(s.score, 0) || !integer(s.lines, 0) ||
       s.level !== s.startLevel + Math.floor(s.lines / 10) || !integer(s.level, 1) ||
       !timer(s.fallTimer, 1) || !timer(s.lockTimer, 0.6) || !integer(s.lockResets, 0, 15) ||
       !timer(s.clearTimer, 0.32) || !Array.isArray(s.clearRows) || s.clearRows.length > 4 ||

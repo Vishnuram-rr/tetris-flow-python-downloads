@@ -1,5 +1,5 @@
 /* App shell only. No cloud requests, analytics, or player data in this cache. */
-const CACHE = 'tetris-flow-shell-v9';
+const CACHE = 'tetris-flow-shell-v10';
 const SHELL = ['./', './index.html', './styles.css', './mobile.css', './themes.css', './startup.js', './app.js', './engine.js',
   './input.js', './bindings.js', './audio.js', './storage.js', './progress.js',
   './mobile.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];

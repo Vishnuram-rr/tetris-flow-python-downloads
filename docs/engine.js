@@ -23,6 +23,12 @@ const LINE_POINTS = Object.freeze([0, 100, 300, 500, 800]);
 const KICKS = Object.freeze([[0, 0], [-1, 0], [1, 0], [-2, 0], [2, 0], [0, -1], [0, -2]]
   .map(offset => Object.freeze(offset)));
 
+// Smooth geometric progression: 800 ms at level 1, 55 ms at level 25.
+export function fallInterval(level) {
+  const progress = (Math.max(1, Math.min(25, level)) - 1) / 24;
+  return 0.8 * (0.055 / 0.8) ** progress;
+}
+
 const turns = rotation => ((rotation % 4) + 4) % 4;
 
 export class Piece {
@@ -122,7 +128,7 @@ export class Game {
     this.board = new Board();
     this.bag = new Bag(random);
     this.nextQueue = Array.from({ length: 3 }, () => this.bag.next());
-    this.startLevel = Number.isFinite(startLevel) ? Math.max(1, Math.min(10, Math.floor(startLevel))) : 1;
+    this.startLevel = Number.isFinite(startLevel) ? Math.max(1, Math.min(25, Math.floor(startLevel))) : 1;
     this.level = this.startLevel;
     this.lines = 0;
     this.score = 0;
@@ -272,7 +278,7 @@ export class Game {
     }
     if (!this.canAct()) return;
     this.fallTimer += dt;
-    const interval = Math.max(0.055, 0.8 * 0.82 ** (this.level - 1));
+    const interval = fallInterval(this.level);
     while (this.fallTimer >= interval) {
       this.fallTimer -= interval;
       if (!this.move(0, 1)) {

@@ -26,7 +26,7 @@ function validatedPreferences(value) {
     if (typeof value[name] === "boolean") result[name] = value[name];
   }
   if (['dark', 'light'].includes(value.theme)) result.theme = value.theme;
-  if (Number.isInteger(value.startLevel) && value.startLevel >= 1 && value.startLevel <= 10) {
+  if (Number.isInteger(value.startLevel) && value.startLevel >= 1 && value.startLevel <= 25) {
     result.startLevel = value.startLevel;
   }
   if (typeof value.volume === "number" && Number.isFinite(value.volume)) {

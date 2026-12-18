@@ -6,7 +6,7 @@
 
 The Android app is implemented with Python/Kivy. Install this update over the
 existing Python app to retain private local scores, settings and progress.
-The browser edition is independent, with updated multi-input ownership and guarded one-shot touch controls. Its game rules and saved data formats are unchanged.
+The browser edition is independent, with starting levels 1-25, a matching Python/JS speed curve, independent multi-input ownership and guarded one-shot touch controls. Its game rules and saved data formats are unchanged.
 Browser saves at a new address and Android app saves are separate.
 
 No login is required to download the APK or play the browser edition. These are
