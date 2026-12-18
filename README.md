@@ -1,22 +1,13 @@
-# Tetris Flow downloads
+# Tetris Flow
 
-- [Download Python + Kivy Android APK v1.0.2](https://github.com/Vishnuram-rr/tetris-flow-python-downloads/releases/download/v1.0.2/Tetris-Flow-Python-1.0.2.apk) — Android 8+, ARM64.
-- [Play the separate browser edition](https://vishnuram-rr.github.io/tetris-flow-python-downloads/) — HTML/CSS/JavaScript, Light/Dark, touch controls and offline PWA support.
-- [Release notes and checksum](https://github.com/Vishnuram-rr/tetris-flow-python-downloads/releases/tag/v1.0.2).
+- [Play online](https://vishnuram-rr.github.io/tetris-flow-python-downloads/) — browser version 1.2.0.
+- [Download Python/Kivy Android APK 1.0.3](https://github.com/Vishnuram-rr/tetris-flow-python-downloads/releases/download/v1.0.3/Tetris-Flow-Python-1.0.3.apk).
+- [Android release notes and checksum](https://github.com/Vishnuram-rr/tetris-flow-python-downloads/releases/tag/v1.0.3).
 
-The Android app is implemented with Python/Kivy. Install this update over the
-existing Python app to retain private local scores, settings and progress.
-The browser edition is independent, with starting levels 1-25, a matching Python/JS speed curve, independent multi-input ownership and guarded one-shot touch controls. Its game rules and saved data formats are unchanged.
-Browser saves at a new address and Android app saves are separate.
+Both editions support starting levels 1-25, with identical progressively faster gravity: 800 ms per row at level 1 to 55 ms at level 25. Ten cleared lines advance a level. Levels above 25 keep the level-25 speed. Button and rotation fixes, Light/Dark themes, offline play and local saves are retained.
 
-No login is required to download the APK or play the browser edition. These are
-account-owned public GitHub links, with no anonymous-preview expiry timer.
+Install the APK over the existing Python app to preserve data (Android 8+, ARM64). Browser and Android data are separate and stay locally on the device. Close existing browser/PWA windows and reopen to activate the browser update without deleting saves.
 
-Version 1.0.2 fixes multi-finger holds, Back navigation and key-capture cancellation,
-and retains the Rotate fix. Automated validation passed 44 Python tests, 80 button
-presses in nine UI groups, 33 rotation checks and six viewport checks. Real-phone
-retesting remains necessary. The release APK is signed and checksum-verified.
+No login is required. These account-owned GitHub links have no one-hour preview expiry. Validation passed 89 browser unit tests, 33 browser UI tests and 47 Python tests; Kivy button, rotation and viewport checks passed. APK/AAB signatures and 118 ARM64 native-library alignments were verified. Physical-phone retesting remains necessary.
 
-Game data stays locally on the player's device. No backend, ads or cloud database
-is included. This repository contains browser assets and public binary releases;
-no signing keys or private player data are published.
+The browser edition uses HTML/CSS/JavaScript; the independent Android app uses Python/Kivy. No signing keys or player data are published.
