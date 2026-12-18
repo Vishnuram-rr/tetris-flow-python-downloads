@@ -1,0 +1,63 @@
+/* Mobile composition. The engine, canvas coordinates, and desktop layout stay intact. */
+.mobile-icon,.mobile-pause{display:none}
+.mobile-ui body{height:100dvh;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 0,#16293e,transparent 70%),var(--bg)}
+.mobile-ui .app-shell{height:100dvh;min-height:0;max-width:960px;display:grid;grid-template-rows:44px minmax(0,1fr);gap:8px;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+.mobile-ui .header{width:100%;max-width:none;margin:0;gap:8px}
+.mobile-ui .brand{font-size:21px;gap:8px;letter-spacing:-.5px}
+.mobile-ui .tagline,.mobile-ui .brand-divider,.mobile-ui .header-actions [data-command=controls],.mobile-ui .desktop-label{display:none}
+.mobile-ui .header-actions{gap:6px;align-items:center}
+.mobile-ui .icon-button{min-width:44px;min-height:44px;padding:8px;border:1px solid #2d425c;background:#152338;border-radius:13px;color:var(--text);font-size:12px;font-weight:600}
+.mobile-ui .mobile-icon,.mobile-ui .mobile-pause{display:inline-block;font-size:23px;line-height:1}
+.mobile-ui #mute-button{min-width:70px}
+.mobile-ui main{display:grid;grid-template-rows:minmax(0,1fr) 64px;gap:10px;min-height:0;min-width:0}
+.mobile-ui .game-layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:64px 36px minmax(0,1fr);grid-template-areas:"stats" "next" "board";gap:8px;justify-content:stretch;width:100%;max-width:none;min-height:0;margin:0}
+.mobile-ui .left-sidebar{grid-area:stats;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.75fr) minmax(0,.8fr) minmax(0,1.35fr);gap:7px;padding:0;min-width:0}
+.mobile-ui .stats-card,.mobile-ui .stat-pair{display:contents}
+.mobile-ui .stat,.mobile-ui .stat-pair>div,.mobile-ui .best-card{min-width:0;container-type:inline-size;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:7px 9px;background:linear-gradient(145deg,#1b2a41,#131f32);border:1px solid #293b54;border-radius:12px;margin:0}
+.mobile-ui .stat{grid-column:1}.mobile-ui .stat-pair>div:first-child{grid-column:2}.mobile-ui .stat-pair>div:last-child{grid-column:3}.mobile-ui .best-card{grid-column:4}
+.mobile-ui .left-sidebar h2{display:block;font-size:9px;font-weight:700;letter-spacing:.75px;line-height:1;margin:0;color:#9baec8;white-space:nowrap}
+.mobile-ui .best-card h2{font-size:8px;letter-spacing:.35px}
+.mobile-ui .score-value,.mobile-ui .stat-pair strong,.mobile-ui .best-card strong{font-size:clamp(17px,5vw,24px);font-weight:750;line-height:1.05;letter-spacing:-.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.mobile-ui .best-card strong{font-size:clamp(15px,4.2vw,21px);color:var(--accent)}
+.mobile-ui .level-progress,.mobile-ui .best-card p,.mobile-ui .desktop-pause,.mobile-ui .quick-controls,.mobile-ui .scores-button,.mobile-ui .board-caption,.mobile-ui .board-heading,.mobile-ui footer,.mobile-ui #volume-value,.mobile-ui .keyboard-help{display:none}
+.mobile-ui .right-sidebar{grid-area:next;padding:0;min-width:0;height:36px}
+.mobile-ui .next-card{display:flex;align-items:center;justify-content:center;gap:12px;height:36px;padding:0 10px;border:1px solid #253750;border-radius:10px;background:#111e31}
+.mobile-ui .next-card h2{margin:0;padding:0;font-size:10px;letter-spacing:1px;color:var(--muted)}
+.mobile-ui .next-card h2 .secondary{display:none}
+.mobile-ui .next-pieces{display:flex;align-items:center;gap:10px;min-width:0}
+.mobile-ui .next-pieces canvas{display:block;width:64px;height:30px;padding:0;border:0;object-fit:contain}
+.mobile-ui .next-pieces canvas:nth-child(2){opacity:.7}.mobile-ui .next-pieces canvas:nth-child(3){opacity:.45}
+/* A size container lets both available height AND width constrain the 1:2 board. */
+.mobile-ui .board-section{grid-area:board;container-type:size;min-height:0;min-width:0;width:100%;height:100%;display:grid;place-items:center;--board-width:max(0px,min(calc((100cqh - 8px)/2),calc(100cqw - 8px)))}
+.mobile-ui .board-frame{box-sizing:content-box;width:var(--board-width);height:calc(var(--board-width)*2);padding:3px;border:1px solid #3b6581;border-radius:10px;background:#13253a;box-shadow:0 0 0 1px #55cfff0c,0 0 22px #35a4e51c,0 12px 30px #0006}
+.mobile-ui .board-frame canvas{width:100%;height:100%;display:block;border-radius:6px;touch-action:none}
+.mobile-ui .touch-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.15fr);gap:7px;width:100%;height:64px;max-width:none;margin:0;touch-action:none;user-select:none;-webkit-user-select:none}
+.mobile-ui .touch-controls button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;grid-column:auto;min-width:0;min-height:56px;padding:6px 2px;border:1px solid #39516f;border-radius:15px;background:linear-gradient(#223854,#182a43);box-shadow:inset 0 1px #ffffff0e,0 3px 0 #080f1d;color:#eff6ff;touch-action:none}
+.mobile-ui .touch-controls button span{font-size:27px;line-height:1;font-weight:500}
+.mobile-ui .touch-controls button small{font-size:10px;line-height:1.2;font-weight:650;letter-spacing:.1px}
+.mobile-ui .touch-controls [data-touch=cw]{border-color:#675391;background:linear-gradient(#3a3057,#29213e);color:#e1ceff}
+.mobile-ui .touch-controls button[data-touch=drop]{background:linear-gradient(#8af0dc,var(--accent));border-color:var(--accent);color:#092c2a;box-shadow:inset 0 1px #fff6,0 3px 0 #173c3a}
+.mobile-ui .touch-controls button:active{transform:translateY(2px);filter:brightness(1.15);box-shadow:inset 0 1px 7px #0004}
+.mobile-ui .menu-panel{border-radius:20px;padding:26px 22px;max-height:calc(100dvh - 24px);border-color:#354962}
+.mobile-ui .menu-panel h1{font-size:40px}.mobile-ui .menu-panel h1.hero-title{font-size:62px}
+.mobile-ui .menu-button{min-height:48px;border-radius:12px}
+.mobile-ui .toggle{min-height:36px;width:52px;min-width:52px}.mobile-ui .toggle::after{width:24px;height:24px;top:4px;left:4px}.mobile-ui .toggle[aria-checked=true]::after{transform:translateX(20px)}
+.mobile-ui .stepper button{width:44px;height:44px}.mobile-ui input[type=range]{height:44px}
+.mobile-ui .setting-row{gap:12px;margin:18px 0}.mobile-ui .setting-row small{max-width:210px;line-height:1.4}
+.mobile-ui .mobile-help{display:grid;gap:12px;text-align:left;margin:24px 0;color:var(--muted);font-size:14px;line-height:1.5}
+.mobile-ui .mobile-help p{margin:0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#142238}.mobile-ui .mobile-help strong{display:block;color:var(--text);margin-bottom:3px}
+.mobile-ui #toast{bottom:max(86px,env(safe-area-inset-bottom));font-size:13px;padding:10px 14px}
+@media(max-width:350px){.mobile-ui .app-shell{padding-inline:8px;gap:6px}.mobile-ui .brand{font-size:19px}.mobile-ui .header-actions{gap:4px}.mobile-ui #mute-button{min-width:64px}.mobile-ui .left-sidebar{gap:5px}.mobile-ui .stat,.mobile-ui .stat-pair>div,.mobile-ui .best-card{padding-inline:6px}.mobile-ui .best-card h2{font-size:7px;letter-spacing:0}.mobile-ui .next-card{gap:6px}.mobile-ui .touch-controls{gap:5px}.mobile-ui .touch-controls button small{font-size:9px}}
+/* On short, wide screens, move stats and controls beside the board to preserve its height. */
+@media(orientation:landscape) and (min-width:480px) and (max-height:600px){
+ .mobile-ui .app-shell{min-height:0;grid-template-rows:40px minmax(0,1fr);gap:6px;padding-block:6px}
+ .mobile-ui main{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(144px,1fr);grid-template-rows:34px minmax(0,1fr);grid-template-areas:"stats board next" "stats board controls";gap:8px 12px}
+ .mobile-ui .game-layout{display:contents}
+ .mobile-ui .left-sidebar{align-self:center;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);gap:6px}
+ .mobile-ui .stat{grid-column:1/-1}.mobile-ui .stat-pair>div:first-child{grid-column:1}.mobile-ui .stat-pair>div:last-child{grid-column:2}.mobile-ui .best-card{grid-column:1/-1}
+ .mobile-ui .stat,.mobile-ui .stat-pair>div,.mobile-ui .best-card{min-height:48px;padding:7px}
+ .mobile-ui .left-sidebar h2{font-size:9px}.mobile-ui .score-value,.mobile-ui .stat-pair strong,.mobile-ui .best-card strong{font-size:20px}
+ .mobile-ui .next-card{padding:0 4px;gap:4px}.mobile-ui .next-card h2{font-size:8px;letter-spacing:0}.mobile-ui .next-pieces{gap:2px}.mobile-ui .next-pieces canvas{width:43px;height:28px}
+ .mobile-ui .touch-controls{grid-area:controls;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(48px,1fr));gap:7px;height:100%}
+ .mobile-ui .touch-controls button{min-height:48px;gap:1px;padding:4px}.mobile-ui .touch-controls button[data-touch=drop]{grid-column:1/-1}.mobile-ui .touch-controls button span{font-size:24px}
+}
