@@ -172,7 +172,7 @@ class Application {
     }
     document.addEventListener('pointerdown', () => { void this.audio.unlock(); });
     document.addEventListener('keydown', event => this.keydown(event));
-    document.addEventListener('keyup', event => this.repeater.release(this.bindings.actionFor(event.code)));
+    document.addEventListener('keyup', event => this.repeater.release(this.bindings.actionFor(event.code), `key:${event.code}`));
     $('board').addEventListener('blur', () => this.repeater.clear());
     document.addEventListener('focusin', event => {
       if (this.state === STATE.PLAYING && event.target !== $('board')) this.repeater.clear();
@@ -194,11 +194,17 @@ class Application {
     });
     for (const control of document.querySelectorAll('[data-touch]')) {
       control.addEventListener('pointerdown', event => {
-        event.preventDefault(); if (this.state !== STATE.PLAYING) return;
+        event.preventDefault();
+        if (this.state !== STATE.PLAYING || (event.button !== undefined && event.button !== 0)
+          || this.touchActions.has(event.pointerId)) return;
         control.setPointerCapture(event.pointerId); const action = control.dataset.touch;
-        this.touchActions.set(event.pointerId, action); $('board').focus({ preventScroll: true }); this.playAction(action);
+        this.touchActions.set(event.pointerId, action); $('board').focus({ preventScroll: true }); this.playAction(action, `touch:${event.pointerId}`);
       });
-      const release = event => { const action = this.touchActions.get(event.pointerId); this.touchActions.delete(event.pointerId); if (![...this.touchActions.values()].includes(action)) this.repeater.release(action); };
+      const release = event => {
+        const action = this.touchActions.get(event.pointerId);
+        this.touchActions.delete(event.pointerId);
+        this.repeater.release(action, `touch:${event.pointerId}`);
+      };
       control.addEventListener('pointerup', release); control.addEventListener('pointercancel', release);
       control.addEventListener('lostpointercapture', release); control.addEventListener('contextmenu', event => event.preventDefault());
     }
@@ -279,7 +285,7 @@ class Application {
     }
   }
 
-  playAction(action) { if (['left', 'right', 'down'].includes(action)) this.repeater.press(action); else this.perform(action); }
+  playAction(action, source = action) { if (['left', 'right', 'down'].includes(action)) this.repeater.press(action, source); else this.perform(action); }
 
   perform(action) {
     if (this.state !== STATE.PLAYING) return;
@@ -360,7 +366,7 @@ class Application {
     if (this.state === STATE.PLAYING) {
       if (action === 'pause') this.command('pause');
       else if (action === 'restart') this.startGame();
-      else this.playAction(action);
+      else this.playAction(action, `key:${event.code}`);
       return;
     }
     if (event.code === 'Escape' || action === 'pause' && this.state === STATE.PAUSED && !this.controlsOpen) {
